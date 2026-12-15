@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Sonora — your music, your way. A local-first open-source music player.">
+  <title>Sonora 141.16.1 — Monochrome Music</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;--bg:#050505;--panel:#111;--panel2:#1c1c1c;--line:#303030;--muted:#a0a0a0;--text:#fff;--accent:#fff;--accent2:#bbb;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}button:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+    .app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr);padding-bottom:104px}
+    aside{border-right:1px solid var(--line);padding:26px 17px;position:sticky;top:0;height:100vh;background:#111116d9;backdrop-filter:blur(18px)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:21px;letter-spacing:-.7px;margin:0 9px 35px}.logo{width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;color:#000;font-size:19px}
+    .navlabel{font-size:10px;color:#777783;letter-spacing:1.5px;font-weight:800;margin:22px 10px 9px}.nav{display:grid;gap:5px}.nav button{background:transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:12px}.nav button.active,.nav button:hover{background:var(--panel2);color:white}.nav .ico{width:19px;text-align:center;font-size:17px}
+    .side-note{position:absolute;bottom:24px;left:25px;right:25px;color:#777783;font-size:11px}
+    main{min-width:0;padding:28px clamp(18px,4vw,58px) 36px;max-width:1600px;width:100%;margin:auto}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:34px}.search{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:9px;width:min(430px,55vw)}.search input{background:none;border:0;outline:0;color:white;width:100%}.top-actions{display:flex;gap:9px}.pill{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:10px 15px}.pill.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:750}.pill:hover,.iconbtn:hover{filter:brightness(1.15)}
+    h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.8px;line-height:1.05;margin:0 0 10px}.sub{color:var(--muted);margin:0}.hero{padding:32px;border:1px solid #ffffff12;border-radius:26px;background:linear-gradient(115deg,#242424 0%,#111 54%,#050505 100%);display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative}.hero:after{content:"♫";position:absolute;right:8%;top:-45px;font-size:250px;color:#ffffff0c;transform:rotate(12deg)}.hero-copy{position:relative;z-index:1}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#ddd;font-weight:800;margin-bottom:12px}.hero p{color:#ccc;max-width:490px;margin:0 0 22px}.hero-art{width:150px;height:150px;flex:none;border-radius:28px;background:linear-gradient(145deg,#fff,#777 55%,#111);box-shadow:0 18px 50px #0007;display:grid;place-items:center;font-size:72px;transform:rotate(7deg);position:relative;z-index:1}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:32px 0 14px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.5px}.muted{color:var(--muted)}.textbtn{background:none;color:#fff;padding:6px}
+    .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.quick{background:var(--panel);border:1px solid var(--line);border-radius:15px;display:flex;align-items:center;gap:12px;padding:10px;text-align:left;min-width:0}.quick:hover,.track:hover{background:#25252e}.cover{width:54px;height:54px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#eee,#555)}.quick strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.quick small{color:var(--muted)}
+    .tracks{display:grid;gap:3px}.track{display:grid;grid-template-columns:34px minmax(130px,1.5fr) minmax(90px,1fr) 60px 38px;gap:13px;align-items:center;padding:9px 12px;border-radius:11px;color:var(--muted)}.track.current{background:#252525;color:white}.track .num{text-align:center}.track .song{display:flex;align-items:center;gap:11px;min-width:0}.track .song .cover{width:42px;height:42px;border-radius:8px;font-size:18px}.track strong{display:block;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track small{display:block;color:var(--muted)}.track .album,.track .duration{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.iconbtn{background:transparent;color:var(--muted);padding:8px;border-radius:9px}.empty{border:1px dashed #454550;border-radius:16px;padding:30px;text-align:center;color:var(--muted)}
+    .player{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#17171deF;backdrop-filter:blur(22px);border-top:1px solid var(--line);padding:12px 22px;display:grid;grid-template-columns:minmax(160px,1fr) minmax(240px,1.4fr) minmax(130px,1fr);gap:20px;align-items:center}.now{display:flex;align-items:center;gap:12px;min-width:0}.now .cover{width:48px;height:48px}.now strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now small{color:var(--muted)}.controls{display:grid;justify-items:center;gap:5px}.control-row{display:flex;align-items:center;gap:15px}.play{width:38px;height:38px;border-radius:50%;background:white;color:#17171d;font-size:16px}.progress{display:flex;align-items:center;gap:9px;width:100%;color:var(--muted);font-size:10px}.progress input{width:100%;accent-color:var(--accent)}.volume{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:var(--muted)}.volume input{width:100px;accent-color:var(--accent)}
+    .view{display:none}.view.active{display:block}.library-tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.drop{border:1px dashed #555560;border-radius:16px;padding:26px;text-align:center;color:var(--muted);margin-top:18px}.drop.drag{border-color:var(--accent);background:#e34c7010}.drop strong{color:white}.toast{position:fixed;bottom:115px;left:50%;transform:translateX(-50%);background:#292932;border:1px solid #494953;border-radius:999px;padding:10px 16px;display:none;z-index:10}.toast.show{display:block}.install-hint{font-size:12px;color:var(--muted);margin-top:12px}
+    @media(max-width:900px){.app{grid-template-columns:78px minmax(0,1fr)}aside{padding:22px 10px}.brand{justify-content:center;margin:0 0 30px}.brand span:last-child,.navlabel,.nav button .navtext,.side-note{display:none}.nav button{justify-content:center;padding:13px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.player{grid-template-columns:1fr 1.2fr}.volume{display:none}}
+    @media(max-width:600px){.app{display:block;padding-bottom:145px}aside{position:fixed;z-index:4;top:auto;bottom:82px;left:10px;right:10px;width:auto;height:62px;border:1px solid var(--line);border-radius:17px;padding:5px;background:#19191fee}.brand,.navlabel,.side-note{display:none}.nav{display:flex;justify-content:space-around}.nav button{flex:1;padding:9px}.top{margin-bottom:20px}.top-actions .pill:not(.primary){display:none}.hero{padding:23px}.hero-art{width:90px;height:90px;font-size:43px;border-radius:19px}.quick-grid{grid-template-columns:1fr 1fr}.track{grid-template-columns:24px minmax(0,1fr) 36px;gap:7px}.track .album,.track .duration{display:none}.player{bottom:0;padding:9px 12px;grid-template-columns:1fr auto;gap:8px}.controls{grid-column:1/-1;grid-row:2}.now{grid-column:1;grid-row:1}.volume{display:none}.progress{max-width:100%}}
+  
+    .hero{background:linear-gradient(115deg,#252525,#090909 70%)}.hero-art{background:linear-gradient(145deg,#fff,#777 55%,#111);color:#000}
+    .panelbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px}.panelbox h2{font-size:17px;margin:0 0 14px}.studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.setting{display:flex;justify-content:space-between;margin:16px 0 8px}.theme-select{background:#111;color:#fff;border:1px solid #444;border-radius:9px;padding:9px;width:100%}.eq-sliders{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;align-items:end;height:160px;margin:20px 0}.eq-band{display:flex;align-items:center;flex-direction:column;gap:8px;height:100%;font-size:10px;color:var(--muted)}.eq-band input{writing-mode:vertical-lr;direction:rtl;width:22px;height:112px;accent-color:#fff}.eq-band b{font-size:9px;font-weight:500}.lyrics-text{white-space:pre-wrap;min-height:220px;max-height:55vh;overflow:auto;font:500 16px/1.9 ui-monospace,monospace;color:var(--text);margin:22px 0}.lyrics-text .active-line{color:#fff;font-weight:900}.shortcut-list{display:grid;grid-template-columns:70px 1fr;gap:10px;color:var(--muted)}.shortcut-list span{color:#fff;background:#252525;border:1px solid #444;padding:3px 7px;border-radius:6px;text-align:center}.visualizer{height:40px;width:100%;display:block;opacity:.8}.cover img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.pill.primary{background:#fff;border-color:#fff;color:#000}.textbtn{color:#fff}.nav button.active,.nav button:hover{background:#292929}.track.current{background:#252525}.play{background:#fff;color:#000}.progress input,.volume input{accent-color:#fff}.iconbtn{color:#bbb}.iconbtn:hover{color:#fff}.drop.drag{border-color:#fff;background:#ffffff0c}
+    body.light{--bg:#f4f4f4;--panel:#fff;--panel2:#e9e9e9;--line:#d0d0d0;--muted:#555;--text:#080808;color-scheme:light}body.light aside,body.light .player{background:#fffffff0}body.light .hero{background:linear-gradient(115deg,#e6e6e6,#fff)}body.light .hero p{color:#333}body.light .hero .eyebrow{color:#333}body.light .pill.primary{background:#000;color:#fff;border-color:#000}body.light .play{background:#000;color:#fff}body.light .theme-select{background:#fff;color:#000}body.light .shortcut-list span{background:#eee;color:#000}body.light .eq-band input{accent-color:#000}body.light .progress input,body.light .volume input{accent-color:#000}
+    @media(max-width:800px){.studio-grid{grid-template-columns:1fr}.eq-sliders{gap:3px}}
+.mini-mode .app{display:none}.mini-mode .player{left:auto;right:18px;bottom:18px;width:min(390px,calc(100vw - 36px));border:1px solid #555;border-radius:18px;grid-template-columns:1fr;gap:8px;box-shadow:0 18px 70px #000b}.mini-mode .player .volume{display:none}.mini-mode .player .visualizer{height:24px}.mini-mode .player .now{justify-content:space-between}
+
+    /* Sonora 27.7.1 — redesigned monochrome interface */
+    :root{--bg:#080808;--panel:#121212;--panel2:#202020;--line:#303030;--muted:#a6a6a6;--text:#f7f7f7;--accent:#fff;--radius:20px}
+    body{background:radial-gradient(ellipse at 70% -15%,#252525 0,transparent 38%),var(--bg);letter-spacing:.005em}
+    aside{background:rgba(12,12,12,.92);border-right:1px solid #ffffff17;backdrop-filter:blur(24px)}
+    .brand{font-size:23px;letter-spacing:-1.1px}.logo{border-radius:12px;background:#fff;color:#000;box-shadow:0 5px 22px #fff2}
+    .nav button{border:1px solid transparent;transition:background .18s,border-color .18s,transform .18s}.nav button.active{background:#f4f4f4;color:#050505;border-color:#fff}.nav button:hover{transform:translateX(2px)}
+    main{padding-top:34px}.top{margin-bottom:28px}.search{background:#101010;border-color:#ffffff20;box-shadow:0 8px 30px #0005}.pill{transition:transform .18s,background .18s}.pill:hover{transform:translateY(-1px)}
+    .hero{min-height:260px;padding:clamp(26px,4vw,48px);border-radius:28px;border-color:#ffffff22;background:linear-gradient(120deg,#303030 0%,#171717 44%,#080808 100%);box-shadow:inset 0 1px #ffffff15,0 24px 70px #0007}.hero h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2.7px}.hero-art{width:176px;height:176px;border-radius:34px;background:linear-gradient(145deg,#fff 0%,#bcbcbc 35%,#3c3c3c 72%,#080808 100%);box-shadow:0 22px 70px #000b,0 0 0 1px #ffffff55;transform:rotate(6deg)}
+    .section-head{margin-top:38px}.section-head h2{font-size:22px;letter-spacing:-.7px}.quick{background:linear-gradient(135deg,#191919,#101010);border-color:#ffffff16;min-height:76px;transition:transform .18s,border-color .18s}.quick:hover{transform:translateY(-2px);border-color:#ffffff55}.cover{background:linear-gradient(145deg,#f4f4f4,#737373 58%,#171717);color:#080808;overflow:hidden}
+    .track{border:1px solid transparent;transition:background .15s,border-color .15s}.track:hover{background:#1b1b1b;border-color:#ffffff14}.track.current{background:#242424;border-color:#ffffff2b}
+    .player{background:rgba(13,13,13,.94);border-top:1px solid #ffffff24;box-shadow:0 -12px 55px #0009;backdrop-filter:blur(26px);padding:14px 26px}.play{width:42px;height:42px;box-shadow:0 4px 18px #fff2}.visualizer{height:34px}.progress input,.volume input{accent-color:#fff}
+    .panelbox{background:linear-gradient(145deg,#171717,#101010);border-color:#ffffff1c;border-radius:20px;box-shadow:inset 0 1px #ffffff09}.panelbox h2{font-size:18px;letter-spacing:-.35px}.theme-select{background:#0b0b0b;border-color:#444;border-radius:12px}.drop{border-color:#555;border-radius:20px;background:#ffffff04}.toast{background:#f4f4f4;color:#080808;border:0;box-shadow:0 12px 40px #0009}
+    .sound-control{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin:16px 0}.sound-control input[type=range]{width:100%;accent-color:#fff}.sound-value{font-variant-numeric:tabular-nums;min-width:54px;text-align:right;font-weight:800}.bass-meter{height:7px;border-radius:99px;background:linear-gradient(90deg,#555 0%,#ddd 50%,#555 100%);position:relative;overflow:hidden;margin:12px 0 4px}.bass-meter:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#000}.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #ffffff16}.toggle-row input{width:19px;height:19px;accent-color:#fff}
+    body.light{background:#f2f2f2}body.light aside,body.light .player{background:rgba(250,250,250,.94)}body.light .hero{background:linear-gradient(120deg,#fff,#ddd 55%,#aaa)}body.light .hero p,body.light .eyebrow{color:#222}body.light .panelbox,body.light .quick{background:#fff}body.light .theme-select{background:#fff;color:#111}body.light .toast{background:#111;color:#fff}
+    @media(max-width:600px){.hero{min-height:210px}.hero-art{width:90px;height:90px}.hero h1{font-size:38px}.player{padding:9px 12px}}
+
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">♫</div><span>sonora</span></div>
+    <div class="navlabel">YOUR SPACE</div>
+    <nav class="nav">
+      <button class="active" data-view="home"><span class="ico">⌂</span><span class="navtext">Home</span></button>
+      <button data-view="library"><span class="ico">▤</span><span class="navtext">Your library</span></button>
+      <button data-view="liked"><span class="ico">♡</span><span class="navtext">Liked songs</span></button>
+      <button data-view="queue"><span class="ico">≡</span><span class="navtext">Queue</span></button>
+      <button data-view="lyrics"><span class="ico">♫</span><span class="navtext">Lyrics</span></button>
+      <button data-view="historyView"><span class="ico">◷</span><span class="navtext">Listening history</span></button>
+      <button data-view="settings"><span class="ico">⚙</span><span class="navtext">Studio</span></button>
+    </nav>
+    <div class="navlabel">COLLECTION</div>
+    <nav class="nav"><button id="newPlaylist"><span class="ico">＋</span><span class="navtext">New playlist</span></button></nav><div id="playlistNav" class="nav" style="margin-top:8px"></div>
+    <div class="side-note">SONORA 27.7.1 · FLAGSHIP<br>OPEN SOURCE · LOCAL-FIRST<br>Music stays on your device.</div>
+  </aside>
+  <main>
+    <div class="top">
+      <label class="search"><span>⌕</span><input id="search" placeholder="Search your music…" autocomplete="off"></label>
+      <div class="top-actions"><button class="pill" id="installBtn" hidden>＋ Install app</button><button class="pill primary" id="addBtn">＋ Add music</button></div>
+    </div>
+    <section class="view active" id="home">
+      <div class="hero"><div class="hero-copy"><div class="eyebrow">A little more personal</div><h1>Your sound.<br>Your universe.</h1><p>A music space that brings streaming-app polish to the music you already own. No account, no tracking, no uploads.</p><button class="pill primary" id="heroAdd">Choose music</button><div class="install-hint">Tip: install Sonora from your browser to launch it like an app.</div></div><div class="hero-art">♫</div></div>
+      <div class="section-head"><h2>Jump back in</h2><span class="muted" id="libraryCount">0 tracks</span></div>
+      <div class="quick-grid" id="quickGrid"></div>
+      <div class="section-head"><h2>Recently added</h2><button class="textbtn" data-go="library">View library →</button></div>
+      <div id="recentTracks" class="tracks"></div>
+      <div class="drop" id="dropZone"><strong>Drop your music here</strong><br>or choose files with the Add music button.<br><small>MP3, WAV, OGG, M4A, AAC, FLAC (browser support varies)</small></div>
+    </section>
+    <section class="view" id="library"><div class="eyebrow">Your collection</div><h1>Your library</h1><p class="sub">Local files, playlists and favourites — all in one place.</p><div class="library-tools"><button class="pill primary" id="libraryAdd">＋ Add tracks</button><button class="pill" id="makePlaylist">＋ Create playlist</button></div><div id="libraryTracks" class="tracks"></div></section>
+    <section class="view" id="liked"><div class="eyebrow">The keepers</div><h1>Liked songs ♡</h1><p class="sub">Your personal greatest hits.</p><div id="likedTracks" class="tracks"></div></section>
+    <section class="view" id="queue"><div class="eyebrow">Up next</div><h1>Your queue</h1><p class="sub">A little control over what comes next.</p><div id="queueTracks" class="tracks"></div></section>
+    <section class="view" id="playlistView"><div class="eyebrow">Your mix</div><h1 id="playlistTitle">Playlist</h1><p class="sub" id="playlistSubtitle">A collection made by you.</p><div class="library-tools"><button class="pill primary" id="playlistAdd">＋ Add music</button><button class="pill" id="renamePlaylist">Rename</button></div><div id="playlistTracks" class="tracks"></div></section>
+    <section class="view" id="historyView"><div class="eyebrow">Your listening timeline</div><h1>Recently played</h1><p class="sub">Your listening history is saved in this browser.</p><div id="historyTracks" class="tracks"></div></section>
+    <section class="view" id="lyrics"><div class="eyebrow">Sing along</div><h1>Lyrics</h1><p class="sub">Lyrics embedded in your audio files or imported as .LRC files.</p><div class="panelbox"><div id="lyricsFor" class="muted">Choose a track to view its lyrics.</div><pre id="lyricsText" class="lyrics-text">No lyrics loaded.</pre><textarea id="lyricsEditor" class="theme-select" rows="8" placeholder="Paste or edit lyrics here…" style="margin:12px 0;resize:vertical"></textarea><div><button class="pill primary" id="saveLyrics">Save lyrics</button> <button class="pill" id="loadLrc">Import .LRC lyrics</button></div><input id="lrcPicker" type="file" accept=".lrc,text/plain" hidden></div></section>
+    <section class="view" id="settings"><div class="eyebrow">Make it yours</div><h1>Studio</h1><p class="sub">Sound controls, library tools and your monochrome workspace.</p>
+      <div class="studio-grid"><div class="panelbox"><h2>Bass control</h2><p class="muted">Shape the low end independently from the 10-band equalizer.</p><div class="sound-control"><input id="bassGain" type="range" min="-12" max="12" value="0" step="0.5" aria-label="Bass gain"><output class="sound-value" id="bassValue">0 dB</output></div><div class="bass-meter"></div><div class="muted" style="display:flex;justify-content:space-between;font-size:11px"><span>−12 dB · Reduce</span><span>0 dB · Neutral</span><span>+12 dB · Boost</span></div><div class="toggle-row"><span><b>Peak Guard</b><br><small class="muted">Softens sudden loud peaks to reduce clipping.</small></span><input id="peakGuard" type="checkbox" aria-label="Enable Peak Guard"></div><p class="muted" style="font-size:11px;margin-bottom:0">Peak Guard is a gentle compressor, not a guaranteed hard limiter. Keep your device volume comfortable.</p></div><div class="panelbox"><h2>10-band equalizer</h2><label class="setting">Preset</label><select id="eqPreset" class="theme-select"><option value="custom">Custom</option><option value="flat">Flat</option><option value="bass">Bass boost</option><option value="treble">Treble boost</option><option value="vocal">Vocal clarity</option><option value="rock">Rock</option></select><div id="eqSliders" class="eq-sliders"></div><button class="pill" id="eqReset">Reset equalizer</button></div>
+      <div class="panelbox"><h2>Playback</h2><label class="setting">Crossfade <span><b id="fadeLabel">2s</b></span></label><input id="crossfade" type="range" min="0" max="8" value="2" step="1" style="width:100%"><p class="muted">Blend the end of one song into the next.</p><label class="setting">Theme</label><select id="themeMode" class="theme-select"><option value="dark">Obsidian black</option><option value="light">Paper white</option></select><p class="muted">Sonora uses a strict black-and-white palette.</p></div>
+      <div class="panelbox"><h2>Smart Mix</h2><p class="muted">Build a mix from your liked songs and listening history.</p><button class="pill primary" id="smartMix">Generate Smart Mix</button><div id="smartMixInfo" class="muted" style="margin-top:12px"></div></div>
+      <div class="panelbox"><h2>Playlist files</h2><p class="muted">Move your playlists between devices.</p><button class="pill" id="exportPlaylists">Export playlists</button> <button class="pill" id="importPlaylists">Import playlists</button><input id="playlistFile" type="file" accept=".json,.m3u,.m3u8,application/json,audio/x-mpegurl" hidden></div>
+      <div class="panelbox"><h2>Library storage</h2><p class="muted" id="storageInfo">Your music is stored in this browser on this device.</p><button class="pill" id="backupLibrary">Export library backup</button></div>
+      <div class="panelbox"><h2>Keyboard shortcuts</h2><div class="shortcut-list"><span>Space</span> Play / pause <span>← / →</span> Seek 5 seconds <span>N</span> Next track <span>P</span> Previous track <span>M</span> Mute <span>L</span> Like current track <span>F</span> Toggle fullscreen</div></div></div>
+    </section>
+  </main>
+</div>
+<footer class="player">
+  <div class="now"><div class="cover" id="nowCover">♫</div><div style="min-width:0"><strong id="nowTitle">Nothing playing</strong><small id="nowArtist">Choose a track to begin</small></div><button class="iconbtn" id="likeCurrent" title="Like song">♡</button><button class="iconbtn" id="miniToggle" title="Compact mode" aria-label="Toggle compact mode">▣</button><button class="iconbtn" id="popoutToggle" title="Open pop-out player" aria-label="Open pop-out player">↗</button></div>
+  <div class="controls"><div class="control-row"><button class="iconbtn" id="shuffle" title="Shuffle">⤨</button><button class="iconbtn" id="prev" title="Previous">|◀</button><button class="play" id="play" title="Play">▶</button><button class="iconbtn" id="next" title="Next">▶|</button><button class="iconbtn" id="repeat" title="Repeat">↻</button></div><canvas id="visualizerCanvas" class="visualizer" aria-label="Audio frequency visualizer"></canvas><div class="progress"><span id="elapsed">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="duration">0:00</span></div></div>
+  <div class="volume"><span>◖</span><input type="range" id="volume" min="0" max="1" step=".01" value=".8"></div>
+</footer>
+<input id="filePicker" type="file" accept="audio/*" multiple hidden>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+'use strict';
+const APP_VERSION='141.16.1';
+
+const $=id=>document.getElementById(id), DB='sonora-db-v2', STORE='tracks';
+const MINI_MODE=new URLSearchParams(location.search).get('mini')==='1' || window.__TAURI__?.webviewWindow?.getCurrentWebviewWindow?.().label==='mini-player';
+if(MINI_MODE){
+  document.body.innerHTML=`
+    <style>
+      *{box-sizing:border-box}body{margin:0;background:#090909;color:#fff;font:14px/1.4 Inter,system-ui,sans-serif}
+      .mini{height:100vh;min-height:145px;padding:18px;display:grid;grid-template-columns:64px 1fr;gap:14px;align-content:center;background:linear-gradient(135deg,#171717,#050505)}
+      .disc{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#333,#090909);display:grid;place-items:center;font-size:28px;border:1px solid #444}
+      .meta{min-width:0;align-self:center}.meta b,.meta span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.meta span{color:#aaa;font-size:12px;margin-top:4px}
+      .controls{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:18px}
+      button{border:1px solid #444;background:#191919;color:#fff;border-radius:999px;width:40px;height:40px;font-size:16px;cursor:pointer}
+      button.primary{background:#fff;color:#000;width:48px;height:48px;font-weight:700}
+      .status{grid-column:1/-1;text-align:center;color:#888;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    </style>
+    <div class="mini">
+      <div class="disc">♫</div>
+      <div class="meta"><b id="miniTitle">Sonora</b><span id="miniArtist">Connect to the main player</span></div>
+      <div class="controls">
+        <button data-control="prev" title="Previous">|◀</button>
+        <button class="primary" data-control="play" id="miniPlay" title="Play or pause">▶</button>
+        <button data-control="next" title="Next">▶|</button>
+      </div>
+      <div class="status">SONORA MINI PLAYER · 141.16.1</div>
+    </div>`;
+  if('BroadcastChannel' in window){
+    const channel=new BroadcastChannel('sonora-control-v1');
+    channel.onmessage=({data})=>{
+      if(data?.type!=='state')return;
+      $('miniTitle').textContent=data.title||'Nothing playing';
+      $('miniArtist').textContent=data.artist||'Choose a track in Sonora';
+      $('miniPlay').textContent=data.playing?'Ⅱ':'▶';
+    };
+    document.querySelectorAll('[data-control]').forEach(b=>b.addEventListener('click',()=>channel.postMessage({type:'control',action:b.dataset.control})));
+    channel.postMessage({type:'request-state'});
+    window.addEventListener('beforeunload',()=>channel.close(),{once:true});
+  }else{
+    $('miniArtist').textContent='Mini-player sync is unavailable in this browser.';
+  }
+  return;
+}
+
+const audio=[new Audio(),new Audio()];audio.forEach(a=>a.preload='metadata');
+ const miniChannel=('BroadcastChannel' in window)?new BroadcastChannel('sonora-control-v1'):null;
+let deck=0,currentId=null,tracks=[],playlists=[],queue=[],history=[],shuffle=false,repeat=false,crossfade=2,fadeTimer=null,autoFadeId=null,ctx=null,analyser=null,filters=[],gains=[],sources=[],bassFilter=null,peakCompressor=null,visualFrame=null,lyricsLines=[],activeLyrics=-1;
+const bands=[60,170,310,600,1000,3000,6000,10000,14000,16000];
+const fmt=s=>Number.isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{let t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)};
+function dbOpen(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,2);r.onupgradeneeded=()=>{let d=r.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta',{keyPath:'key'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function dbAll(){let d=await dbOpen();return new Promise((res,rej)=>{let r=d.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function dbGetHistory(){let d=await dbOpen();return new Promise((res,rej)=>{let r=d.transaction('meta').objectStore('meta').get('history');r.onsuccess=()=>res(r.result?.value||[]);r.onerror=()=>rej(r.error);});}
+async function dbSaveHistory(value){let d=await dbOpen();return new Promise((res,rej)=>{let r=d.transaction('meta','readwrite').objectStore('meta').put({key:'history',value});r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+async function dbGetPlaylists(){let d=await dbOpen();return new Promise((res,rej)=>{let r=d.transaction('meta').objectStore('meta').get('playlists');r.onsuccess=()=>res(r.result?.value||[]);r.onerror=()=>rej(r.error);});}
+async function dbSavePlaylists(value){let d=await dbOpen();return new Promise((res,rej)=>{let r=d.transaction('meta','readwrite').objectStore('meta').put({key:'playlists',value});r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+async function dbPut(t){let d=await dbOpen();let saved={...t};delete saved.url;delete saved.artUrl;return new Promise((res,rej)=>{let r=d.transaction(STORE,'readwrite').objectStore(STORE).put(saved);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+async function dbDelete(id){let d=await dbOpen();return new Promise((res,rej)=>{let r=d.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+function id3(file){return new Promise(resolve=>{let out={title:file.name.replace(/\.[^.]+$/,''),artist:'Unknown artist',album:'Unknown album',lyrics:'',art:null};let r=new FileReader();r.onerror=()=>resolve(out);r.onload=()=>{try{let b=new Uint8Array(r.result);if(String.fromCharCode(...b.slice(0,3))!=='ID3'){resolve(out);return;}let ver=b[3],size=((b[6]&127)<<21)|((b[7]&127)<<14)|((b[8]&127)<<7)|(b[9]&127),i=10,end=Math.min(10+size,b.length);while(i+10<=end){let id=String.fromCharCode(...b.slice(i,i+4));let n=ver===4?((b[i+4]&127)<<21)|((b[i+5]&127)<<14)|((b[i+6]&127)<<7)|(b[i+7]&127):((b[i+4]<<24)|(b[i+5]<<16)|(b[i+6]<<8)|b[i+7]);if(!id.trim()||n<=0||i+10+n>end)break;let d=b.slice(i+10,i+10+n),enc=d[0],txt=()=>decodeText(d.slice(1),enc).replace(/\0/g,'').trim();if(id==='TIT2')out.title=txt();if(id==='TPE1')out.artist=txt();if(id==='TALB')out.album=txt();if(id==='USLT'){let z=1;while(z<d.length&&d[z]!==0)z++;out.lyrics=decodeText(d.slice(z+1),enc).replace(/\0/g,'').trim();}if(id==='APIC'){let z=1;while(z<d.length&&d[z]!==0)z++;let mime=new TextDecoder().decode(d.slice(1,z));z+=2;while(z<d.length&&d[z]!==0)z++;z++;out.art=new Blob([d.slice(z)],{type:mime||'image/jpeg'});}i+=10+n;}resolve(out);}catch(e){resolve(out);}};r.readAsArrayBuffer(file.slice(0,8*1024*1024));});}
+function decodeText(bytes,enc){try{if(enc===1){let le=bytes[0]===255&&bytes[1]===254;return new TextDecoder(le?'utf-16le':'utf-16be').decode(bytes);}if(enc===2)return new TextDecoder('utf-16be').decode(bytes);if(enc===3)return new TextDecoder('utf-8').decode(bytes);return new TextDecoder('windows-1252').decode(bytes);}catch{return new TextDecoder().decode(bytes);}}
+function objectUrl(t){if(t.art&&!t.artUrl)t.artUrl=URL.createObjectURL(t.art);if(t.blob&&!t.url)t.url=URL.createObjectURL(t.blob);return t.url;}
+async function addFiles(files){let before=new Set(tracks.map(t=>t.id));for(let file of files){if(!file.type.startsWith('audio/')&&!/\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(file.name))continue;let meta=await id3(file),t={id:crypto.randomUUID(),name:meta.title,artist:meta.artist,album:meta.album,blob:file,art:meta.art,lyrics:meta.lyrics||'',liked:false,added:Date.now(),plays:0,lastPlayed:0};tracks.unshift(t);objectUrl(t);await dbPut(t);}let added=tracks.filter(t=>!before.has(t.id));if(activePlaylist){let pl=playlists.find(p=>p.id===activePlaylist);if(pl){added.forEach(t=>{if(!pl.ids.includes(t.id))pl.ids.push(t.id);});await persistPlaylists();}}queue=tracks.map(t=>t.id);render();toast('Added and saved to this browser');}
+function cover(t,cls='cover'){if(t?.art&&!t.artUrl)t.artUrl=URL.createObjectURL(t.art);let url=t?.artUrl||'';return `<div class="${cls}">${url?`<img src="${url}" alt="Album artwork">`:'♫'}</div>`;}
+function row(t,i){return `<div class="track ${t.id===currentId?'current':''}" data-track="${t.id}"><span class="num">${i+1}</span><div class="song">${cover(t)}<div style="min-width:0"><strong>${safe(t.name)}</strong><small>${safe(t.artist)}</small></div></div><span class="album">${safe(t.album)}</span><span class="duration">${safe(t.duration||'—')}</span><button class="iconbtn heart" data-like="${t.id}" title="Like">${t.liked?'♥':'♡'}</button></div>`;}
+function bindRows(el){el.querySelectorAll('[data-track]').forEach(x=>x.onclick=e=>{if(!e.target.closest('[data-like]'))playId(x.dataset.track);});el.querySelectorAll('[data-like]').forEach(x=>x.onclick=e=>{e.stopPropagation();let t=tracks.find(t=>t.id===x.dataset.like);t.liked=!t.liked;dbPut(t);render();});}
+function render(){let recent=tracks.slice(0,4);$('libraryCount').textContent=`${tracks.length} tracks`;$('quickGrid').innerHTML=recent.length?recent.map(t=>`<button class="quick" data-quick="${t.id}">${cover(t)}<span style="min-width:0"><strong>${safe(t.name)}</strong><small>${safe(t.artist)}</small></span></button>`).join(''):'<div class="empty" style="grid-column:1/-1">Add music to begin building your library.</div>';$('recentTracks').innerHTML=tracks.slice(0,7).map(row).join('')||'<div class="empty">Your library is empty.</div>';$('libraryTracks').innerHTML=tracks.map(row).join('')||'<div class="empty">Add music to begin.</div>';$('likedTracks').innerHTML=tracks.filter(t=>t.liked).map(row).join('')||'<div class="empty">Like tracks to find them here.</div>';$('queueTracks').innerHTML=queue.map(id=>tracks.find(t=>t.id===id)).filter(Boolean).map(row).join('')||'<div class="empty">Your queue is empty.</div>';$('historyTracks').innerHTML=history.map(id=>tracks.find(t=>t.id===id)).filter(Boolean).map(row).join('')||'<div class="empty">Nothing played yet.</div>';
+$('playlistNav').innerHTML=playlists.map(p=>`<button data-playlist="${p.id}"><span class="ico">▧</span><span class="navtext">${safe(p.name)}</span></button>`).join('');$('playlistNav').querySelectorAll('[data-playlist]').forEach(b=>b.onclick=()=>{activePlaylist=b.dataset.playlist;view('playlistView');render();});if(activePlaylist){let p=playlists.find(x=>x.id===activePlaylist);$('playlistTitle').textContent=p?.name||'Playlist';$('playlistSubtitle').textContent=`${p?.ids.length||0} tracks · stored locally`;$('playlistTracks').innerHTML=(p?.ids||[]).map(id=>tracks.find(t=>t.id===id)).filter(Boolean).map(row).join('')||'<div class="empty">This playlist is empty. Select tracks in your library and use Add to playlist.</div>';}
+['recentTracks','libraryTracks','likedTracks','queueTracks','playlistTracks','historyTracks'].forEach(id=>bindRows($(id)));document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>playId(b.dataset.quick));updatePlayer();$('storageInfo').textContent=`${tracks.length} audio files stored in this browser. Browser storage may be cleared by your device or browser settings.`;}
+function view(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));}
+function initAudio(){
+   if(ctx||window.__TAURI__?.core?.invoke)return;
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(!AudioCtx)throw new Error('Web Audio is not supported by this runtime.');
+   ctx=new AudioCtx({latencyHint:'playback'});
+   bassFilter=ctx.createBiquadFilter();
+   bassFilter.type='lowshelf';bassFilter.frequency.value=90;
+   bassFilter.gain.value=Number(localStorage.getItem('sonora-bass')||0);
+   filters=bands.map((f,i)=>{let q=ctx.createBiquadFilter();q.type=i===0?'lowshelf':i===9?'highshelf':'peaking';q.frequency.value=f;q.Q.value=1;return q;});
+   filters.forEach((f,i)=>{if(i)filters[i-1].connect(f);});
+   const savedPreset=localStorage.getItem('sonora-eq-preset')||'flat';
+   const savedValues=eqPresets[savedPreset]||bands.map((_,i)=>Number(localStorage.getItem('sonora-eq-'+i)||0));
+   filters.forEach((f,i)=>{f.gain.value=Number(savedValues[i]||0);});
+   analyser=ctx.createAnalyser();analyser.fftSize=128;
+   peakCompressor=ctx.createDynamicsCompressor();
+   peakCompressor.threshold.value=-6;peakCompressor.knee.value=0;
+   peakCompressor.ratio.value=localStorage.getItem('sonora-peak-guard')==='true'?12:1;
+   peakCompressor.attack.value=.003;peakCompressor.release.value=.18;
+   filters[filters.length-1].connect(analyser);analyser.connect(peakCompressor);peakCompressor.connect(ctx.destination);
+   bassFilter.connect(filters[0]);
+   audio.forEach((a,i)=>{
+     const src=ctx.createMediaElementSource(a),g=ctx.createGain();
+     src.connect(g);g.connect(bassFilter);g.gain.value=0;
+     sources.push(src);gains.push(g);
+   });
+   drawVisualizer();
+}
+async function resumeAudio(){
+   initAudio();
+   if(ctx.state!=='running')await ctx.resume();
+   if(ctx.state!=='running')throw new Error('The audio engine did not enter the running state.');
+}
+function drawVisualizer(){let canvas=$('visualizerCanvas');if(!canvas||!analyser)return;let c=canvas.getContext('2d'),data=new Uint8Array(analyser.frequencyBinCount);function frame(){visualFrame=requestAnimationFrame(frame);analyser.getByteFrequencyData(data);let w=canvas.width=canvas.clientWidth*devicePixelRatio,h=canvas.height=canvas.clientHeight*devicePixelRatio;c.clearRect(0,0,w,h);let bars=36,gap=3,bw=(w-gap*(bars-1))/bars;for(let i=0;i<bars;i++){let v=data[Math.floor(i*data.length/bars)]/255,hh=Math.max(2,v*h*.92);c.fillStyle=getComputedStyle(document.body).getPropertyValue('--text');c.fillRect(i*(bw+gap),h-hh,bw,hh);}}frame();}
+async function playId(id){
+   const t=tracks.find(x=>x.id===id);
+   if(!t)return;
+
+   try{
+     const desktop=!!window.__TAURI__?.core?.invoke;
+
+     if(desktop){
+       const old=audio[deck];
+       const nextDeck=1-deck;
+       const nxt=audio[nextDeck];
+
+       clearTimeout(fadeTimer);
+       autoFadeId=null;
+
+       objectUrl(t);
+
+       old.pause();
+       nxt.pause();
+       nxt.src=t.url;
+       nxt.load();
+
+       const savedVolume=localStorage.getItem('sonora-volume');
+       nxt.volume=Math.max(0,Math.min(1,
+         Number(savedVolume ?? $('volume').value ?? 1)
+       ));
+       nxt.muted=false;
+
+       await nxt.play();
+
+       deck=nextDeck;
+       currentId=id;
+
+       t.plays=(t.plays||0)+1;
+       t.lastPlayed=Date.now();
+
+       history.unshift(id);
+       history=history.slice(0,100);
+
+       dbSaveHistory(history);
+       dbPut(t);
+       updateLyrics(t);
+       render();
+       updatePlayer();
+
+       console.info('Sonora: direct desktop audio playback active.');
+       return;
+     }
+
+     initAudio();
+
+     const old=audio[deck],oldGain=gains[deck];
+     const nextDeck=1-deck,nxt=audio[nextDeck],ng=gains[nextDeck];
+
+     clearTimeout(fadeTimer);
+     autoFadeId=null;
+     objectUrl(t);
+
+     ng.gain.cancelScheduledValues(ctx.currentTime);
+     ng.gain.setValueAtTime(0,ctx.currentTime);
+     nxt.src=t.url;
+     nxt.load();
+
+     if(ctx.state!=='running')await ctx.resume();
+     await nxt.play();
+
+     deck=nextDeck;
+     currentId=id;
+
+     if(crossfade>0&&old.src&&!old.paused){
+       oldGain.gain.cancelScheduledValues(ctx.currentTime);
+       ng.gain.cancelScheduledValues(ctx.currentTime);
+       oldGain.gain.setValueAtTime(oldGain.gain.value,ctx.currentTime);
+       ng.gain.setValueAtTime(0,ctx.currentTime);
+       oldGain.gain.linearRampToValueAtTime(0,ctx.currentTime+crossfade);
+       ng.gain.linearRampToValueAtTime(1,ctx.currentTime+crossfade);
+       fadeTimer=setTimeout(()=>old.pause(),crossfade*1000+100);
+     }else{
+       oldGain.gain.cancelScheduledValues(ctx.currentTime);
+       oldGain.gain.setValueAtTime(0,ctx.currentTime);
+       ng.gain.setValueAtTime(1,ctx.currentTime);
+       old.pause();
+     }
+
+     t.plays=(t.plays||0)+1;
+     t.lastPlayed=Date.now();
+     history.unshift(id);
+     history=history.slice(0,100);
+     dbSaveHistory(history);
+     dbPut(t);
+     updateLyrics(t);
+     render();
+     updatePlayer();
+
+   }catch(err){
+     console.error('Sonora audio startup failed:',err);
+     toast('Audio error: '+(err?.message||err));
+   }
+}
+function next(){if(!tracks.length)return;let list=queue.map(id=>tracks.find(t=>t.id===id)).filter(Boolean);if(!list.length)list=tracks;let idx=shuffle?Math.floor(Math.random()*list.length):list.findIndex(t=>t.id===currentId)+1;if(idx>=list.length)idx=0;playId(list[idx].id);}
+function prev(){let a=audio[deck];if(a.currentTime>4){a.currentTime=0;return;}let idx=history.indexOf(currentId);if(idx>=0&&history[idx+1])playId(history[idx+1]);else{let i=tracks.findIndex(t=>t.id===currentId);if(i>0)playId(tracks[i-1].id);}}
+function updatePlayer(){let t=tracks.find(x=>x.id===currentId),a=audio[deck];$('nowTitle').textContent=t?.name||'Nothing playing';$('nowArtist').textContent=t?.artist||'Choose a track to begin';$('nowCover').innerHTML=t?.art?`<img src="${objectUrl(t)}" alt="Artwork">`:'♫';$('likeCurrent').textContent=t?.liked?'♥':'♡';$('play').textContent=a.paused?'▶':'Ⅱ';miniChannel?.postMessage({type:'state',title:t?.name||'Nothing playing',artist:t?.artist||'Choose a track in Sonora',playing:!a.paused});}
+function updateLyrics(t){$('lyricsFor').textContent=t?`${t.name} — ${t.artist}`:'No track selected';let raw=t?.lyrics||'';$('lyricsEditor').value=raw;lyricsLines=[];if(raw){let lines=raw.split(/\r?\n/);for(let line of lines){let m=[...line.matchAll(/\[(\d{2}):(\d{2})(?:\.(\d{1,3}))?\]/g)];if(m.length){let text=line.replace(/\[[^\]]+\]/g,'').trim();m.forEach(x=>lyricsLines.push({time:+x[1]*60 + +x[2]+(+(x[3]||0))/1000,text}));}}$('lyricsText').textContent=lyricsLines.length?lyricsLines.map(x=>x.text).join('\n'):raw;}else{$('lyricsText').textContent='No embedded lyrics found in this file. You can import a matching .LRC lyric file below.';}view('lyrics');}
+function parseLrc(txt){return txt.split(/\r?\n/).flatMap(line=>{let m=[...line.matchAll(/\[(\d{2}):(\d{2})(?:\.(\d{1,3}))?\]/g)],text=line.replace(/\[[^\]]+\]/g,'').trim();return m.map(x=>({time:+x[1]*60 + +x[2]+(+(x[3]||0))/1000,text}));}).sort((a,b)=>a.time-b.time);}
+const eqPresets={flat:[0,0,0,0,0,0,0,0,0,0],bass:[6,4,3,1,0,0,0,0,0,0],treble:[0,0,0,0,0,2,4,5,5,4],vocal:[-2,-1,0,2,4,4,2,0,-1,-2],rock:[4,3,1,-1,-2,1,3,4,4,3]};
+function applyPreset(name){let values=name==='custom'?bands.map((_,i)=>+(localStorage.getItem('sonora-eq-'+i)||0)):(eqPresets[name]||eqPresets.flat);if(ctx)filters.forEach((f,i)=>f.gain.setTargetAtTime(values[i],ctx.currentTime,.04));document.querySelectorAll('[data-eq]').forEach((el,i)=>el.value=values[i]);let bass=name==='bass'?4.5:name==='rock'?2:name==='custom'?+(localStorage.getItem('sonora-bass')||0):0;$('bassGain').value=bass;$('bassValue').textContent=(bass>0?'+':'')+bass+' dB';if(ctx&&bassFilter)bassFilter.gain.setTargetAtTime(bass,ctx.currentTime,.04);localStorage.setItem('sonora-bass',bass);localStorage.setItem('sonora-eq-preset',name);}
+function eqUI(){ $('eqSliders').innerHTML=bands.map((f,i)=>`<label class="eq-band"><input type="range" min="-12" max="12" value="0" step="1" data-eq="${i}"><b>${f>=1000?(f/1000)+'k':f}</b></label>`).join('');$('eqSliders').querySelectorAll('[data-eq]').forEach(x=>x.oninput=()=>{if(!window.__TAURI__?.core?.invoke){initAudio();if(ctx&&filters[+x.dataset.eq])filters[+x.dataset.eq].gain.value=+x.value;}$('eqPreset').value='custom';localStorage.setItem('sonora-eq-preset','custom');localStorage.setItem('sonora-eq-'+x.dataset.eq,x.value);});let preset=localStorage.getItem('sonora-eq-preset')||'flat';$('eqPreset').value=preset;applyPreset(preset);$('bassGain').value=+(localStorage.getItem('sonora-bass')||0);$('bassValue').textContent=(+$('bassGain').value>0?'+':'')+$('bassGain').value+' dB';$('peakGuard').checked=localStorage.getItem('sonora-peak-guard')==='true';}
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function exportPlaylists(){let portable=playlists.map(p=>({...p,trackNames:p.ids.map(id=>tracks.find(t=>t.id===id)?.name).filter(Boolean)}));download('sonora-playlists.json',JSON.stringify({format:'sonora-playlists-v2',playlists:portable},null,2),'application/json');}
+async function importPlaylistFile(file){let txt=await file.text();if(file.name.toLowerCase().endsWith('.m3u')||file.name.toLowerCase().endsWith('.m3u8')){let names=txt.split(/\r?\n/).filter(x=>x&&!x.startsWith('#'));let p={id:crypto.randomUUID(),name:file.name.replace(/\.m3u8?$/i,''),ids:[]};for(let n of names){let t=tracks.find(t=>t.name===n||t.fileName===n);if(t)p.ids.push(t.id);}playlists.push(p);}else{let data=JSON.parse(txt);(data.playlists||[]).forEach(p=>{let ids=(p.trackNames||[]).map(n=>tracks.find(t=>t.name===n)?.id).filter(Boolean);if(!ids.length)ids=(p.ids||[]).filter(id=>tracks.some(t=>t.id===id));playlists.push({id:crypto.randomUUID(),name:String(p.name||'Imported playlist'),ids});});}persistPlaylists();toast('Playlist import complete');}
+let activePlaylist=null;
+async function persistPlaylists(){try{await dbSavePlaylists(playlists);}catch(e){console.warn('Could not save playlists',e);toast('Playlist storage unavailable');}}
+function createPlaylist(){let name=prompt('Playlist name:');if(!name?.trim())return;let p={id:crypto.randomUUID(),name:name.trim(),ids:[]};playlists.push(p);activePlaylist=p.id;if(currentId&&confirm('Add the currently playing track to this playlist?'))p.ids.push(currentId);persistPlaylists();view('playlistView');render();}
+function smartMix(){let liked=tracks.filter(t=>t.liked),played=[...tracks].sort((a,b)=>(b.plays||0)-(a.plays||0)),mix=[...liked,...played.filter(t=>!liked.includes(t))].slice(0,25);if(!mix.length){toast('Play or like a few songs first');return;}queue=mix.map(t=>t.id);$('smartMixInfo').textContent=`Built a ${mix.length}-track mix using your likes and play history.`;view('queue');render();playId(mix[0].id);}
+$('play').onclick=async()=>{let a=audio[deck];try{if(!currentId&&tracks[0]){await playId(tracks[0].id);return;}if(!window.__TAURI__?.core?.invoke)await resumeAudio();if(a.paused)await a.play();else a.pause();updatePlayer();}catch(err){console.error('Sonora play/pause failed:',err);toast('Audio error: '+(err?.message||err));}};$('next').onclick=next;$('prev').onclick=prev;$('shuffle').onclick=()=>{shuffle=!shuffle;$('shuffle').style.opacity=shuffle?'1':'.55';toast(shuffle?'Shuffle enabled':'Shuffle disabled');};$('repeat').onclick=()=>{repeat=!repeat;audio.forEach(a=>a.loop=repeat);$('repeat').style.opacity=repeat?'1':'.55';};$('likeCurrent').onclick=()=>{let t=tracks.find(t=>t.id===currentId);if(t){t.liked=!t.liked;dbPut(t);render();}};
+audio.forEach((a,i)=>{a.onplay=updatePlayer;a.onpause=updatePlayer;a.onerror=()=>{if(i===deck)toast('Could not decode this audio file. Try MP3, WAV or OGG.');};a.ontimeupdate=()=>{if(i!==deck)return;if(crossfade>0&&!repeat&&Number.isFinite(a.duration)&&a.duration-a.currentTime<=crossfade&&a.duration-a.currentTime>0.15&&!autoFadeId){let list=queue.map(id=>tracks.find(t=>t.id===id)).filter(Boolean);if(!list.length)list=tracks;let idx=list.findIndex(t=>t.id===currentId)+1;if(idx>=list.length)idx=0;let upcoming=list[idx];if(upcoming&&upcoming.id!==currentId){autoFadeId=upcoming.id;playId(upcoming.id);}}$('elapsed').textContent=fmt(a.currentTime);$('duration').textContent=fmt(a.duration);$('seek').value=a.duration?a.currentTime/a.duration*1000:0;if(lyricsLines.length){let n=-1;lyricsLines.forEach((l,j)=>{if(l.time<=a.currentTime)n=j;});if(n!==activeLyrics){activeLyrics=n;let text=$('lyricsText');text.innerHTML=lyricsLines.map((l,j)=>`<div class="${j===n?'active-line':''}">${safe(l.text)}</div>`).join('');let active=text.querySelector('.active-line');if(active)active.scrollIntoView({block:'center',behavior:'smooth'});}}};a.onloadedmetadata=()=>{let t=tracks.find(t=>t.id===currentId);if(t){t.duration=fmt(a.duration);dbPut(t);render();}};a.onended=()=>{if(i===deck&&!repeat)next();};});$('seek').oninput=()=>{let a=audio[deck];if(a.duration)a.currentTime=$('seek').value/1000*a.duration;};$('volume').oninput=()=>{audio.forEach(a=>a.volume=+$('volume').value);localStorage.setItem('sonora-volume',$('volume').value);};
+function pick(){ $('filePicker').click(); }$('addBtn').onclick=pick;$('heroAdd').onclick=pick;$('libraryAdd').onclick=pick;$('playlistAdd').onclick=()=>{pick();};$('filePicker').onchange=e=>{addFiles(e.target.files);e.target.value='';};$('dropZone').ondragover=e=>{e.preventDefault();$('dropZone').classList.add('drag');};$('dropZone').ondragleave=()=>$('dropZone').classList.remove('drag');$('dropZone').ondrop=e=>{e.preventDefault();$('dropZone').classList.remove('drag');addFiles(e.dataTransfer.files);};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>view(b.dataset.go));$('newPlaylist').onclick=createPlaylist;$('makePlaylist').onclick=createPlaylist;$('renamePlaylist').onclick=()=>{let p=playlists.find(p=>p.id===activePlaylist);if(!p)return;let n=prompt('Rename playlist',p.name);if(n?.trim()){p.name=n.trim();persistPlaylists();render();}};
+$('search').oninput=()=>{let q=$('search').value.toLowerCase();let found=tracks.filter(t=>(t.name+' '+t.artist+' '+t.album).toLowerCase().includes(q));$('libraryTracks').innerHTML=found.map(row).join('')||'<div class="empty">No matching tracks.</div>';bindRows($('libraryTracks'));view('library');};
+$('saveLyrics').onclick=async()=>{let t=tracks.find(t=>t.id===currentId);if(!t){toast('Choose a track first');return;}t.lyrics=$('lyricsEditor').value;lyricsLines=parseLrc(t.lyrics);activeLyrics=-1;await dbPut(t);updateLyrics(t);toast('Lyrics saved to this track');};$('loadLrc').onclick=()=>$('lrcPicker').click();$('lrcPicker').onchange=async e=>{let f=e.target.files[0],t=tracks.find(t=>t.id===currentId);if(f&&t){t.lyrics=await f.text();lyricsLines=parseLrc(t.lyrics);await dbPut(t);updateLyrics(t);toast('Lyrics imported');}e.target.value='';};
+$('bassGain').oninput=()=>{let v=+$('bassGain').value;$('bassValue').textContent=(v>0?'+':'')+v+' dB';localStorage.setItem('sonora-bass',v);$('eqPreset').value='custom';localStorage.setItem('sonora-eq-preset','custom');if(ctx&&bassFilter)bassFilter.gain.setTargetAtTime(v,ctx.currentTime,.035);};$('peakGuard').onchange=()=>{let enabled=$('peakGuard').checked;localStorage.setItem('sonora-peak-guard',String(enabled));if(ctx&&peakCompressor)peakCompressor.ratio.setTargetAtTime(enabled?12:1,ctx.currentTime,.04);toast(enabled?'Peak Guard enabled':'Peak Guard disabled');};
+$('miniToggle').onclick=()=>document.body.classList.toggle('mini-mode');
+ async function openPopout(){
+   const url=new URL(location.href);url.searchParams.set('mini','1');
+   if(window.__TAURI__?.core?.invoke){
+     try{await window.__TAURI__.core.invoke('open_mini_player');}
+     catch(err){console.error(err);toast('Could not open the native mini-player: '+(err?.message||err));}
+   }else{
+     const popup=window.open(url.toString(),'sonora-mini','width=390,height=205,resizable=yes');
+     if(!popup)toast('Allow pop-ups to open the Sonora mini-player.');
+   }
+ }
+ $('popoutToggle').onclick=openPopout;
+ if(miniChannel)miniChannel.onmessage=({data})=>{
+   if(data?.type==='request-state'){updatePlayer();return;}
+   if(data?.type!=='control')return;
+   if(data.action==='play')$('play').click();
+   else if(data.action==='next')next();
+   else if(data.action==='prev')prev();
+ };
+$('crossfade').oninput=()=>{crossfade=+$('crossfade').value;$('fadeLabel').textContent=crossfade+'s';localStorage.setItem('sonora-crossfade',crossfade);};$('eqReset').onclick=()=>{applyPreset('flat');$('eqPreset').value='flat';};$('eqPreset').onchange=()=>applyPreset($('eqPreset').value);$('themeMode').onchange=()=>{document.body.classList.toggle('light',$('themeMode').value==='light');localStorage.setItem('sonora-theme',$('themeMode').value);};$('smartMix').onclick=smartMix;$('exportPlaylists').onclick=exportPlaylists;$('importPlaylists').onclick=()=>$('playlistFile').click();$('playlistFile').onchange=e=>{if(e.target.files[0])importPlaylistFile(e.target.files[0]);e.target.value='';};$('backupLibrary').onclick=()=>download('sonora-library-backup.json',JSON.stringify({format:'sonora-library-v1',tracks:tracks.map(t=>({name:t.name,artist:t.artist,album:t.album,liked:t.liked,lyrics:t.lyrics}))},null,2),'application/json');
+window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(e.code==='Space'){e.preventDefault();$('play').click();}else if(e.key==='ArrowRight')audio[deck].currentTime=Math.min(audio[deck].duration||0,audio[deck].currentTime+5);else if(e.key==='ArrowLeft')audio[deck].currentTime=Math.max(0,audio[deck].currentTime-5);else if(e.key.toLowerCase()==='n')next();else if(e.key.toLowerCase()==='p')prev();else if(e.key.toLowerCase()==='m')audio.forEach(a=>a.muted=!a.muted);else if(e.key.toLowerCase()==='l')$('likeCurrent').click();else if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}});
+let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false;});$('installBtn').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true;}else toast('Use your browser menu: Install app / Add to Home screen');};
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('mediaSession'in navigator){navigator.mediaSession.setActionHandler('play',()=>audio[deck].play());navigator.mediaSession.setActionHandler('pause',()=>audio[deck].pause());navigator.mediaSession.setActionHandler('nexttrack',next);navigator.mediaSession.setActionHandler('previoustrack',prev);}
+async function boot(){try{tracks=await dbAll();tracks.forEach(t=>{delete t.url;delete t.artUrl;objectUrl(t);});playlists=await dbGetPlaylists();history=await dbGetHistory();}catch(e){console.warn('IndexedDB unavailable',e);playlists=[];}crossfade=+(localStorage.getItem('sonora-crossfade')??2);$('volume').value=localStorage.getItem('sonora-volume')??'.8';audio.forEach(a=>a.volume=Number($('volume').value));$('crossfade').value=crossfade;$('fadeLabel').textContent=crossfade+'s';let theme=localStorage.getItem('sonora-theme')||'dark';$('themeMode').value=theme;document.body.classList.toggle('light',theme==='light');eqUI();render();}boot();
+})();
+</script>
+</body>
+</html>

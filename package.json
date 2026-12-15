@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  },
+  "name": "sonora",
+  "version": "141.16.1"
+}
